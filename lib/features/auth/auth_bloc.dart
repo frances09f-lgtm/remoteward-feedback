@@ -1,6 +1,7 @@
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../core/preview_mode.dart';
 import 'auth_repository.dart';
 
 sealed class AuthEvent extends Equatable {
@@ -86,7 +87,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     AuthSignInRequested event,
     Emitter<AuthState> emit,
   ) async {
-    if (!_repository.isConfigured) {
+    if (!_repository.isConfigured && !kPreviewMode) {
       emit(state.copyWith(
         status: AuthStatus.signedOut,
         message: 'Firebase is not configured for this build.',
