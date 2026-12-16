@@ -6,7 +6,7 @@ import android.net.Uri
 import android.os.Build
 import android.os.Environment
 import android.provider.MediaStore
-import io.flutter.embedding.android.FlutterActivity
+import io.flutter.embedding.android.FlutterFragmentActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
 import java.io.File
@@ -17,11 +17,14 @@ import java.io.FileOutputStream
  * Hosts the Flutter engine and the one native capability the brief asks for:
  * writing media and the CSV export into the public Downloads collection.
  *
+ * The activity is a FlutterFragmentActivity because local_auth's biometric
+ * prompt needs a fragment host.
+ *
  * On Android 10 and newer the file goes through MediaStore, which needs no
  * storage permission at all. Older releases fall back to the legacy Downloads
  * directory plus a media scan.
  */
-class MainActivity : FlutterActivity() {
+class MainActivity : FlutterFragmentActivity() {
 
     private val channelName = "com.ambi.remoteward_feedback/media_store"
 
