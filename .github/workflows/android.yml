@@ -63,8 +63,14 @@ jobs:
           cp build/app/outputs/flutter-apk/app-release.apk "out/RemoteWard-Feedback.apk"
           ls -lh out
 
-      - uses: actions/upload-artifact@v4
-        with:
-          name: RemoteWard-Feedback-apk
-          path: out/RemoteWard-Feedback.apk
-          retention-days: 1
+      # Release assets do not count against the Actions artifact storage
+      # quota, which this account has exhausted until it resets.
+      - name: Publish build as a release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          tag="build-${{ github.run_number }}"
+          gh release create "$tag" out/RemoteWard-Feedback.apk \
+            --title "RemoteWard Feedback $tag" \
+            --notes "Automated build of ${GITHUB_SHA::7} from ${GITHUB_REF_NAME}." \
+            --prerelease
