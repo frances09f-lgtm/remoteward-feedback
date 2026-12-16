@@ -158,6 +158,7 @@ class _MediaStepState extends State<MediaStep> {
         FadeSlide(
           delay: const Duration(milliseconds: 220),
           child: AppButton(
+            key: const Key('submit-feedback'),
             label: 'Submit feedback',
             busy: widget.submitting,
             onPressed: () =>

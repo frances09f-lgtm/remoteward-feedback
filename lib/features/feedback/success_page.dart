@@ -86,6 +86,7 @@ class SuccessPage extends StatelessWidget {
               FadeSlide(
                 delay: const Duration(milliseconds: 300),
                 child: AppButton(
+                  key: const Key('submit-another'),
                   label: 'Submit another',
                   onPressed: () {
                     context.read<FeedbackFormBloc>().add(const FeedbackReset());

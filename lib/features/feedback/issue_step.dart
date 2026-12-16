@@ -114,6 +114,7 @@ class _IssueStepState extends State<IssueStep> {
         FadeSlide(
           delay: const Duration(milliseconds: 170),
           child: AppTextField(
+            key: const Key('field-title'),
             label: 'Title',
             hint: 'Export button freezes on the media screen',
             controller: _title,
@@ -125,6 +126,7 @@ class _IssueStepState extends State<IssueStep> {
         FadeSlide(
           delay: const Duration(milliseconds: 220),
           child: AppTextField(
+            key: const Key('field-description'),
             label: 'Description',
             hint: 'What you did, what you expected, what happened instead.',
             controller: _description,
@@ -135,7 +137,11 @@ class _IssueStepState extends State<IssueStep> {
         const SizedBox(height: 26),
         FadeSlide(
           delay: const Duration(milliseconds: 270),
-          child: AppButton(label: 'Continue', onPressed: _submit),
+          child: AppButton(
+            key: const Key('continue-issue'),
+            label: 'Continue',
+            onPressed: _submit,
+          ),
         ),
         const SizedBox(height: 12),
         TextButton(

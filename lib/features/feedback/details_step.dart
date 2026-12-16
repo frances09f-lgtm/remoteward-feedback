@@ -64,6 +64,7 @@ class _DetailsStepState extends State<DetailsStep> {
         FadeSlide(
           delay: const Duration(milliseconds: 120),
           child: AppTextField(
+            key: const Key('field-name'),
             label: 'Full name',
             hint: 'Abhijeet Ambi',
             controller: _name,
@@ -76,6 +77,7 @@ class _DetailsStepState extends State<DetailsStep> {
         FadeSlide(
           delay: const Duration(milliseconds: 170),
           child: AppTextField(
+            key: const Key('field-email'),
             label: 'Email',
             hint: 'you@example.com',
             controller: _email,
@@ -88,6 +90,7 @@ class _DetailsStepState extends State<DetailsStep> {
         FadeSlide(
           delay: const Duration(milliseconds: 220),
           child: AppTextField(
+            key: const Key('field-contact'),
             label: 'Contact number',
             hint: '+91 98765 43210',
             controller: _contact,
@@ -100,7 +103,11 @@ class _DetailsStepState extends State<DetailsStep> {
         const SizedBox(height: 28),
         FadeSlide(
           delay: const Duration(milliseconds: 280),
-          child: AppButton(label: 'Continue', onPressed: _submit),
+          child: AppButton(
+            key: const Key('continue-details'),
+            label: 'Continue',
+            onPressed: _submit,
+          ),
         ),
         const SizedBox(height: 14),
         const _Hint(

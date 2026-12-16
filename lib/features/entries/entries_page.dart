@@ -76,6 +76,7 @@ class _EntriesView extends StatelessWidget {
                         child: _ExportNote(result: state.lastExport!),
                       ),
                     AppButton(
+                      key: const Key('export-csv'),
                       label: 'Export CSV',
                       busy: state.exporting,
                       icon: const Icon(Icons.fingerprint,
