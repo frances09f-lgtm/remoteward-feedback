@@ -45,6 +45,14 @@ android {
         }
     }
 
+    // AGP 9.3's release lint pass crashes on FlutterFire's Kotlin sources
+    // (JavaDocParser NoSuchMethodError). The Dart analyzer and the unit tests
+    // are the gate for this project, so release lint is switched off.
+    lint {
+        checkReleaseBuilds = false
+        abortOnError = false
+    }
+
     buildTypes {
         release {
             signingConfig = if (hasReleaseKey) {
