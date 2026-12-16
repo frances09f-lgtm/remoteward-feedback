@@ -40,12 +40,15 @@ jobs:
           disable-animations: false
           script: |
             adb shell settings put global window_animation_scale 1
-            adb shell screenrecord --bit-rate 6000000 --time-limit 200 /sdcard/demo.mp4 &
-            sleep 2
-            flutter test integration_test/app_flow_test.dart -d emulator-5554
+            adb shell settings put global transition_animation_scale 1
+            adb shell settings put global animator_duration_scale 1
+            adb shell screenrecord --bit-rate 6000000 --time-limit 220 /sdcard/demo.mp4 &
             sleep 3
+            flutter test integration_test/app_flow_test.dart -d emulator-5554 \
+              --dart-define=PREVIEW_MODE=true
+            sleep 4
             adb shell pkill -INT screenrecord || true
-            sleep 3
+            sleep 4
             adb pull /sdcard/demo.mp4 demo.mp4
 
       - uses: actions/upload-artifact@v4
