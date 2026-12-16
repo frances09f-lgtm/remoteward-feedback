@@ -37,7 +37,7 @@ void main() {
       final String csv = CsvBuilder.build(<FeedbackEntry>[entry]);
       final List<String> rows = csv.split('\r\n');
       expect(rows.length, 2);
-      expect(rows[1], contains('"Abhi, A"'));
+      expect(rows[1], contains('"Abhi, A | abhi@example.com'));
       expect(rows[1], contains('"Export ""freezes"""'));
       expect(rows[1], contains('"Line one\nline two"'));
       expect(rows[1], contains('Downloads/RemoteWard Feedback/shot.png'));
