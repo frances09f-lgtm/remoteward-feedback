@@ -57,12 +57,15 @@ jobs:
         run: flutter test
 
       - name: Build APK
-        run: flutter build apk --release --dart-define=PREVIEW_MODE=true
+        run: |
+          flutter build apk --release --dart-define=PREVIEW_MODE=true
+          flutter build apk --release --split-per-abi --dart-define=PREVIEW_MODE=true
 
       - name: Collect APK
         run: |
           mkdir -p out
           cp build/app/outputs/flutter-apk/app-release.apk "out/RemoteWard-Feedback.apk"
+          cp build/app/outputs/flutter-apk/app-arm64-v8a-release.apk "out/RemoteWard-Feedback-arm64.apk"
           ls -lh out
 
       # Release assets do not count against the Actions artifact storage
@@ -72,7 +75,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           tag="build-${{ github.run_number }}"
-          gh release create "$tag" out/RemoteWard-Feedback.apk \
+          gh release create "$tag" out/RemoteWard-Feedback.apk out/RemoteWard-Feedback-arm64.apk \
             --title "RemoteWard Feedback $tag" \
             --notes "Automated build of ${GITHUB_SHA::7} from ${GITHUB_REF_NAME}." \
             --prerelease
